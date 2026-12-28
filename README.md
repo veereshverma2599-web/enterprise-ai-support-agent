@@ -6,7 +6,7 @@ It runs on a laptop without paid APIs. AWS Bedrock is optional.
 
 ![The Agents tab: the troubleshooting agent answers, and the workflow graph shows its path](docs/demo.png)
 
-[Watch the technical deep dive with voice-over and captions (11 minutes)](docs/deep-tech-walkthrough.mp4) or [the short demo without sound (48 seconds)](docs/demo.mp4). The short demo shows an earlier page design.
+[Watch the technical deep dive on YouTube, with voice-over and captions (11 minutes)](https://youtu.be/z6tYIeGDPSc), or download [the original video file](docs/deep-tech-walkthrough.mp4). There is also [a short demo without sound (48 seconds)](docs/demo.mp4), which shows an earlier page design.
 
 ## What it does
 
