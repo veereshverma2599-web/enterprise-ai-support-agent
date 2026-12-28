@@ -122,6 +122,10 @@ Results with the default models and `LLM_PROVIDER=local`, on 41 cases (25 of the
 
 Read these numbers with care. The sample data has only ten short documents, so vector search alone is already perfect here, and the data shows no gain from hybrid search. The relevance threshold was chosen with the help of the same questions, and only six cases test refusal. Measure again with your own documents and a separate test set. Bedrock answers have not been evaluated.
 
+## AI assistance
+
+This project was built with an AI coding assistant. [AI_USAGE.md](AI_USAGE.md) explains how, with the [prompt history](ai/PROMPT_HISTORY.md).
+
 ## Security
 
 - No secrets are in the code. `.env` is ignored by Git, and AWS credentials come from the standard AWS chain.
