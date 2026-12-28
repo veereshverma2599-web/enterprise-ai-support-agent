@@ -1,0 +1,11 @@
+export const meta = { name: 'check-ai-usage-files', description: 'Fact-check the AI usage files against the session record and the code', phases: [{ title: 'Check' }] }
+const P = '.'
+const S = './recording'
+const T = './session.jsonl'
+const schema = { type: 'object', required: ['findings'], properties: { findings: { type: 'array', items: { type: 'object', required: ['file', 'quote', 'problem', 'evidence', 'fix'], properties: { file: { type: 'string' }, quote: { type: 'string' }, problem: { type: 'string' }, evidence: { type: 'string' }, fix: { type: 'string' } } } } } }
+const base = `The repository "${P}" will be submitted to evaluators with files that record how AI was used. Every claim must be true. Read-only task: change no files, start no servers, use no network, and never open or print ${P}/.env. The session record is ${T} (64 MB JSONL, one JSON object per line; never read it whole). ${S}/timeline.txt is a short index of it with line numbers, and "${P}/.venv/Scripts/python.exe" ${S}/dump.py START END MAX_INPUT_CHARS MAX_RESULT_CHARS prints a line range. Report only false, overstated or misleading claims, or private data (office email, local paths, secrets, names of other repositories). No style remarks. An empty list is a good result. `
+const jobs = [
+ ['history', 'Check ai/SESSION_HISTORY.md: each excerpt, number, cause, fix and decision. Useful line ranges: 940-1078, 1119-1182, 2106-2260, 2694-2790, 3446-3460. Also confirm in the current code that the fixes exist.'],
+ ['usage', 'Check AI_USAGE.md, CLAUDE.md, .claude/README.md, ai/PROMPT_HISTORY.md and the "AI assistance" section of README.md. Check that every rule in CLAUDE.md is followed by the code, that the tool, MCP server and skill lists match the session, that the errors table is right about how each error was found, and that the translated prompts have the meaning of the originals and none is missing (some prompts are of type attachment/queued_command).'],
+]
+return await parallel(jobs.map(([k, t]) => () => agent(base + t, { label: k, phase: 'Check', schema }).then(r => ({ k, ...r }))))

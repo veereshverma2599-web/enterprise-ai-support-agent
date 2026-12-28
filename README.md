@@ -124,7 +124,7 @@ Read these numbers with care. The sample data has only ten short documents, so v
 
 ## AI assistance
 
-This project was built with an AI coding assistant. [AI_USAGE.md](AI_USAGE.md) explains how, with the [prompt history](ai/PROMPT_HISTORY.md).
+This project was built with an AI coding assistant. [AI_USAGE.md](AI_USAGE.md) explains how, with the [prompt history](ai/PROMPT_HISTORY.md) and the [session history of key parts](ai/SESSION_HISTORY.md). [CLAUDE.md](CLAUDE.md) holds the instructions for the assistant.
 
 ## Security
 

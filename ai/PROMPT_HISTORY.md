@@ -108,9 +108,12 @@ Every prompt that the author typed for this project, in order. All of them went 
 | 24 | 2026-12-28 | **T** | Is the video done? |
 | 25 | 2026-12-28 | **T** | Yes, put it there. (Replace the old video on GitHub.) |
 | 26 | 2026-12-28 |  | Could you please upload this to YouTube? |
-| 27 | 2026-12-28 |  | It is mandatory to include AI usage files, config folders, prompt history, `AI_USAGE.md` and un-squashed commit history in the submission. Use my name and email in every commit. (The wording was ambiguous. Asked by the assistant, the author chose their name with the private GitHub email.) |
+| 27 | 2026-12-28 |  | Mandatory to include AI usage files, config folders, prompt history, `AI_USAGE.md`, and un-squashed commit history in submission. This is don [sic] use my name and mail in every commit. (This could mean "done, use" or "don't use". Asked by the assistant, the author chose their name with the private GitHub email.) |
 | 28 | 2026-12-28 | **T** | Write all prompts in English. |
 | 29 | 2026-12-28 | **T** | Yes, publish it. (The video, on YouTube.) |
 | 30 | 2026-12-28 |  | What happened? |
 | 31 | 2026-12-28 |  | Once done, draft a mail with both the video and project links. |
 | 32 | 2026-12-28 | **T** | Yes, push it. (The YouTube link in the README.) |
+| 33 | 2026-12-28 | **T** | Did we do this? (With the list of AI files that the submission requires.) |
+| 34 | 2026-12-28 | **T** | Shall I send the mail? |
+| 35 | 2026-12-28 | **T** | Yes, push it. (The AI usage files.) |
