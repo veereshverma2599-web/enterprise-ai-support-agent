@@ -48,7 +48,7 @@ scripts/generate_pdfs.py    rebuilds the PDF files
 
 | Function | Why it matters |
 |---|---|
-| `chunk_document` | A chunk never mixes two sections, and it keeps its heading path and page number for citations |
+| `chunk_document` | A chunk never mixes two sections, and it keeps its heading path (plus the page number in PDFs) for citations |
 | `IngestionPipeline.ingest` | Skips unchanged files and replaces changed ones, so no old chunk stays behind |
 | `VectorStore.replace_document` | Embeds first, so a model failure does not remove the old version |
 
