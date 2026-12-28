@@ -1,0 +1,312 @@
+1
+00:00:00,000 --> 00:00:06,618
+Hello. This is a technical deep dive into my project, the Enterprise AI Support Agent.
+
+2
+00:00:06,618 --> 00:00:16,760
+It is an IT help desk for employees. It answers questions from company documents, and it can also act, for example create a ticket or unlock an account.
+
+3
+00:00:16,760 --> 00:00:25,143
+RAG means retrieval augmented generation. The system first searches the documents, and then answers only from the passages it found.
+
+4
+00:00:25,143 --> 00:00:35,001
+An agent goes further. It chooses a tool, runs it, reads the result, and then decides the next step. RAG search is one of its tools.
+
+5
+00:00:35,001 --> 00:00:45,804
+The browser talks to a FastAPI backend. It identifies the caller, validates the input with Pydantic, and gives every request an ID that also appears in the logs.
+
+6
+00:00:45,804 --> 00:00:54,597
+A chat message then runs through a LangGraph workflow. The agents do not touch the database directly. They can only call tools.
+
+7
+00:00:54,597 --> 00:01:06,809
+There are three stores. ChromaDB keeps the vectors, a BM25 index in memory handles keywords, and PostgreSQL or SQLite keeps tickets, approvals and conversation state.
+
+8
+00:01:06,809 --> 00:01:17,512
+Indexing has five steps. The loader reads PDF, Markdown and text files. Then the pipeline extracts the title, the category, and the access level.
+
+9
+00:01:17,512 --> 00:01:32,048
+Chunking follows the structure of the document. The text is split at headings first, so a chunk never mixes two sections. Only sections longer than 900 characters are split again, with up to 120 characters of overlap.
+
+10
+00:01:32,048 --> 00:01:42,620
+A Sentence Transformers model runs locally and turns each chunk into a vector with 384 numbers. ChromaDB stores it and compares vectors by cosine distance.
+
+11
+00:01:42,620 --> 00:01:56,038
+Each file has a SHA-256 checksum, so unchanged files are skipped. For a changed file, the new vectors are computed first. If the model fails, the old version stays searchable.
+
+12
+00:01:56,038 --> 00:02:01,876
+One small detail matters a lot. A short chunk often does not say what it is about.
+
+13
+00:02:01,876 --> 00:02:12,609
+So the title and the section path are indexed together with the text. Now a search for VPN disconnects can find this passage, even though its own text never mentions the word VPN.
+
+14
+00:02:12,609 --> 00:02:19,487
+Let me show this live. This is the RAG tab. On the right are the documents this user may read.
+
+15
+00:02:19,487 --> 00:02:25,246
+I ask something the documents do not contain: where can I park at the Berlin office?
+
+16
+00:02:25,246 --> 00:02:35,009
+The searches return some passages, but none of them passes the reranking step. So the system says it found nothing. It does not invent an answer.
+
+17
+00:02:35,009 --> 00:02:42,102
+Now I upload a small parking policy as IT staff. It is loaded, chunked, embedded and stored.
+
+18
+00:02:42,102 --> 00:02:47,227
+I ask the same question again.
+
+19
+00:02:47,227 --> 00:02:55,410
+Now the answer comes from the new document, with a citation. No model was trained. Only the index changed.
+
+20
+00:02:55,410 --> 00:03:02,898
+Every question runs through two searches. Vector search compares meaning, so holiday can find annual leave.
+
+21
+00:03:02,898 --> 00:03:13,581
+BM25 compares words, and gives rare words more weight. That helps with error codes and product names. Each search returns up to twenty candidates.
+
+22
+00:03:13,581 --> 00:03:23,194
+Access control happens here, inside both searches. A staff-only passage never reaches the prompt of a normal employee, so the model cannot leak it.
+
+23
+00:03:23,194 --> 00:03:32,761
+Now there are two lists, but their scores use different scales, so adding them would be wrong. Reciprocal rank fusion uses only the position in each list.
+
+24
+00:03:32,761 --> 00:03:40,335
+Passage A is second in one list and first in the other. It gets one over 62, plus one over 61.
+
+25
+00:03:40,335 --> 00:03:48,758
+Passage B is first, but in only one list, so it gets about half. Passages that both searches agree on move to the top.
+
+26
+00:03:48,758 --> 00:03:55,426
+An embedding model reads the question and the passage separately. That is fast, but it loses detail.
+
+27
+00:03:55,426 --> 00:04:05,459
+A cross-encoder reads both together, so it judges relevance much better. It is slower, so it only sees the fused candidates, not the whole index.
+
+28
+00:04:05,459 --> 00:04:20,341
+Each pair gets a relevance between zero and one. Passages below the threshold are dropped, and at most four go into the prompt. If nothing is left, the RAG tab says so without calling the language model, and an agent is told that there are no results.
+
+29
+00:04:20,341 --> 00:04:26,010
+Here are all these stages on a real question: VPN error 809 in a hotel.
+
+30
+00:04:26,010 --> 00:04:34,808
+Columns one and two are vector search and BM25. The highlighted passage is the final winner, so I can follow it through the pipeline.
+
+31
+00:04:34,808 --> 00:04:40,631
+Column three is rank fusion. Under each passage you see its rank in both searches.
+
+32
+00:04:40,631 --> 00:04:46,920
+Column four is the reranker, with the relevance of each passage. Weak passages are gone.
+
+33
+00:04:46,920 --> 00:04:52,313
+The answer gives the exact steps, and the citation names the document and the section.
+
+34
+00:04:52,313 --> 00:05:02,246
+The passages go into the prompt as numbered source blocks. The document text is escaped, so a malicious file cannot close its block and pretend to be an instruction.
+
+35
+00:05:02,246 --> 00:05:07,340
+That lowers the risk of prompt injection, but no method removes it completely.
+
+36
+00:05:07,340 --> 00:05:14,108
+After the answer, the code checks every citation. A number that points to no source is removed.
+
+37
+00:05:14,108 --> 00:05:22,871
+Now the agents. This is the real graph definition. Every message starts at the supervisor, which picks one of four agents.
+
+38
+00:05:22,871 --> 00:05:29,694
+After every step, one function decides where to go next, based on the latest messages and the current agent.
+
+39
+00:05:29,694 --> 00:05:41,972
+A safe tool call goes to the tools node. A sensitive one goes to human approval. A tool result goes back to the agent. And when there is nothing left to call, the answer is finalized.
+
+40
+00:05:41,972 --> 00:05:52,674
+So an agent can loop: think, call a tool, read the result, and think again. The limit is six agent steps per message, so it can never run forever.
+
+41
+00:05:52,674 --> 00:06:05,921
+Each agent has its own instructions and its own short list of tools. The knowledge agent has two. It cannot unlock an account, because that tool is not on its list, and the code checks the list again before a tool runs.
+
+42
+00:06:05,921 --> 00:06:15,979
+In local mode the supervisor routes with rules. With a real model, the model replies in JSON, and if that reply is not usable, the same rules take over.
+
+43
+00:06:15,979 --> 00:06:21,062
+This is the Agents tab, with the chat in the middle and the live workflow on the right.
+
+44
+00:06:21,062 --> 00:06:26,108
+I report a problem: my VPN keeps disconnecting.
+
+45
+00:06:26,108 --> 00:06:34,241
+The lit path is the real route of this message. The supervisor chose the troubleshooting agent, and the agent went to the tools and back.
+
+46
+00:06:34,241 --> 00:06:44,248
+It made three calls in one step: the service status, similar solved incidents, and the knowledge base. The last one is the full RAG pipeline you just saw.
+
+47
+00:06:44,248 --> 00:06:52,481
+The answer combines all three results: a known gateway problem, an earlier fix, and the steps from the guide, with a source.
+
+48
+00:06:52,481 --> 00:07:02,279
+Memory is part of the graph state. New messages are added to the list, and a checkpointer saves the state after every step, under the ID of the conversation.
+
+49
+00:07:02,279 --> 00:07:12,491
+The model does not get everything. Older turns are reduced to the question and the final answer. That saves tokens and keeps old citation numbers out of new answers.
+
+50
+00:07:12,491 --> 00:07:18,045
+Here is why that matters. I only write: open a ticket for this please.
+
+51
+00:07:18,045 --> 00:07:27,628
+The word this means nothing alone. A different agent, the ticket agent, used the earlier message and created a ticket about the VPN.
+
+52
+00:07:27,628 --> 00:07:36,401
+The model only proposes a tool call. The code decides whether it runs. First, the tool must be on the list of this agent.
+
+53
+00:07:36,401 --> 00:07:41,385
+Then Pydantic validates the arguments, and unknown fields are refused.
+
+54
+00:07:41,385 --> 00:07:49,687
+The identity of the user comes from the request and is never a tool argument for the model to fill in. So the model cannot act as another person.
+
+55
+00:07:49,687 --> 00:07:58,475
+If a tool fails, the error goes back to the agent as a result, so it can explain the problem. The conversation does not crash.
+
+56
+00:07:58,475 --> 00:08:08,008
+Four tools are sensitive: password reset, account unlock, software access, and ticket deletion. They always go through this node.
+
+57
+00:08:08,008 --> 00:08:18,431
+First, the request is checked and saved. Then interrupt pauses the graph, and the state is stored. Nothing keeps running, and the server can even restart.
+
+58
+00:08:18,431 --> 00:08:30,109
+When a human decides, LangGraph runs this node again from the top. That is why the request is saved under the unique ID of the tool call. Running it twice does not create a second request.
+
+59
+00:08:30,109 --> 00:08:35,317
+The real action comes after the interrupt, so it cannot run before the approval.
+
+60
+00:08:35,317 --> 00:08:42,580
+What if two approvers click at the same moment? The decision is one database update that only matches a pending request.
+
+61
+00:08:42,580 --> 00:08:51,698
+The first click changes the row. The second click finds no pending row and gets a conflict error. So the account is never unlocked twice.
+
+62
+00:08:51,698 --> 00:08:57,097
+The service also checks the role, and by default nobody can approve their own request.
+
+63
+00:08:57,097 --> 00:09:02,630
+Let me show it live. I switch to Bob Smith, whose account is locked.
+
+64
+00:09:02,630 --> 00:09:06,355
+Bob asks to unlock the account.
+
+65
+00:09:06,355 --> 00:09:12,328
+The approval step is orange. The graph is paused, and nothing has changed yet.
+
+66
+00:09:12,328 --> 00:09:17,357
+The request waits here for the approver, Frank. I approve it.
+
+67
+00:09:17,357 --> 00:09:25,670
+The graph resumes, the tool runs, and the account is unlocked. The steps on the right show that the action ran after the approval.
+
+68
+00:09:25,670 --> 00:09:37,463
+One thing should be clear. This demo runs in a free local mode. The embedding model and the reranker are real neural models, but the agent decisions follow rules, not a large language model.
+
+69
+00:09:37,463 --> 00:09:51,265
+Both modes use the same LangChain interface, so one setting plus AWS credentials switches to Bedrock. The graph, the tools and the approval stay the same. So far that path is tested only with a simulated model.
+
+70
+00:09:51,265 --> 00:10:00,218
+I measured each stage on its own. For 25 questions with a known source, hybrid search with reranking always put the right section first.
+
+71
+00:10:00,218 --> 00:10:15,064
+To be honest, vector search alone also reached 100 percent here, because the sample has only ten short documents. BM25 alone reached 92 percent. The benefit of hybrid search has to be proven on a larger data set.
+
+72
+00:10:15,064 --> 00:10:23,832
+The supervisor chose the right agent in 97.6 percent of all 41 questions, and all six questions without an answer were refused.
+
+73
+00:10:23,832 --> 00:10:32,470
+The app and PostgreSQL run with Docker Compose. The models are stored inside the image, so the container starts without internet access.
+
+74
+00:10:32,470 --> 00:10:40,458
+There are 77 automated tests. GitHub Actions runs them on every push to the main branch and also builds the Docker image.
+
+75
+00:10:40,458 --> 00:10:49,391
+Logs are written as JSON with the request ID. The demo has no login, but in production mode the app refuses to start without API keys.
+
+76
+00:10:49,391 --> 00:11:00,724
+There is also a known limit. The keyword index and the conversation locks live in memory, so the app runs as one worker. To scale out, I would move both to shared services.
+
+77
+00:11:00,724 --> 00:11:09,356
+To sum up: RAG finds the facts, the agents take action, code checks every step, and a human controls the sensitive ones.
+
+78
+00:11:09,356 --> 00:11:13,915
+The complete code is on GitHub. Thank you for watching.
+
