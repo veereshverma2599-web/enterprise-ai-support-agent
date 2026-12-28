@@ -1,0 +1,8 @@
+[
+  {"name": "vpn", "display_name": "Corporate VPN", "aliases": ["vpn", "securelink", "remote access"], "status": "degraded", "message": "The EU gateway is running at 85% capacity. Use the US-East gateway if connections drop.", "checks": {"gateway_us_east": "ok", "gateway_eu": "high load", "certificate_authority": "ok"}},
+  {"name": "email", "display_name": "Email (Microsoft 365)", "aliases": ["email", "outlook", "mail", "exchange"], "status": "operational", "message": "", "checks": {"smtp": "ok", "mailbox_store": "ok", "calendar_sync": "ok"}},
+  {"name": "sso", "display_name": "Single Sign-On", "aliases": ["sso", "login", "single sign-on", "mfa", "authenticator"], "status": "operational", "message": "", "checks": {"identity_provider": "ok", "mfa_push": "ok"}},
+  {"name": "wifi", "display_name": "Office Wi-Fi", "aliases": ["wifi", "wi-fi", "wireless", "network"], "status": "operational", "message": "", "checks": {"radius": "ok", "dhcp": "ok", "dns": "ok"}},
+  {"name": "printing", "display_name": "Print Services", "aliases": ["printer", "printing", "print"], "status": "outage", "message": "The print server on floor 3 is offline. The vendor has been called. Use floor 2 printers.", "checks": {"print_server_floor_2": "ok", "print_server_floor_3": "unreachable"}},
+  {"name": "erp", "display_name": "Finance ERP", "aliases": ["erp", "finance system", "sap"], "status": "operational", "message": "", "checks": {"application": "ok", "database": "ok", "batch_jobs": "ok"}}
+]

@@ -1,0 +1,41 @@
+{"question": "How many days of annual leave do I get?", "agent": "knowledge", "document": "leave_policy.md", "section": "Annual leave", "must_contain": ["25 days"]}
+{"question": "Until when can I use holiday that I carried over?", "agent": "knowledge", "document": "leave_policy.md", "section": "Annual leave", "must_contain": ["31 March"]}
+{"question": "When do I need a doctor's note?", "agent": "knowledge", "document": "leave_policy.md", "section": "Sick leave", "must_contain": ["fourth consecutive day"]}
+{"question": "How long is maternity or paternity time off?", "agent": "knowledge", "document": "leave_policy.md", "section": "Parental leave", "must_contain": ["20 weeks"]}
+{"question": "What is the minimum password length?", "agent": "knowledge", "document": "password_and_mfa_policy.md", "section": "Password requirements", "must_contain": ["14 characters"]}
+{"question": "How do I reset my password?", "agent": "knowledge", "document": "password_and_mfa_policy.md", "section": "Reset your own password", "must_contain": ["password.meridian.example"]}
+{"question": "Can I use text messages for MFA?", "agent": "knowledge", "document": "password_and_mfa_policy.md", "section": "Multi-factor authentication", "must_contain": ["not an approved method"]}
+{"question": "What happens after too many failed sign-in attempts?", "agent": "knowledge", "document": "password_and_mfa_policy.md", "section": "Account lockout", "must_contain": ["6 failed"]}
+{"question": "How do I install the VPN client?", "agent": "knowledge", "document": "vpn_guide.md", "section": "Install and connect", "must_contain": ["Software Portal"]}
+{"question": "I get VPN error 809 in a hotel", "agent": "troubleshooting", "document": "vpn_guide.md", "section": "Error 809", "must_contain": ["SSL"]}
+{"question": "My VPN keeps disconnecting", "agent": "troubleshooting", "document": "vpn_guide.md", "section": "VPN disconnects", "must_contain": ["US-East"]}
+{"question": "How long does a VPN session last?", "agent": "knowledge", "document": "vpn_guide.md", "section": "Session limits", "must_contain": ["12 hours"]}
+{"question": "Outlook keeps asking me for my password", "agent": "troubleshooting", "document": "email_troubleshooting.md", "section": "Outlook keeps asking", "must_contain": ["Credential Manager"]}
+{"question": "What is the largest attachment I can email?", "agent": "knowledge", "document": "email_troubleshooting.md", "section": "Mailbox and attachment limits", "must_contain": ["25 MB"]}
+{"question": "My laptop won't join the corporate Wi-Fi", "agent": "troubleshooting", "document": "wifi_and_printing.txt", "section": "Laptop cannot join", "must_contain": ["certificate"]}
+{"question": "My print job is stuck in the queue", "agent": "troubleshooting", "document": "wifi_and_printing.txt", "section": "Print jobs stuck", "must_contain": ["Print Spooler"]}
+{"question": "How long is a guest Wi-Fi code valid?", "agent": "knowledge", "document": "wifi_and_printing.txt", "section": "Office Wi-Fi networks", "must_contain": ["24 hours"]}
+{"question": "How do I get software that is not in the catalogue?", "agent": "knowledge", "document": "software_access_guide.md", "section": "Software outside the catalogue", "must_contain": ["security review"]}
+{"question": "What is the response time for critical incidents?", "agent": "knowledge", "document": "incident_and_ticket_sla.md", "section": "Response and resolution targets", "must_contain": ["15 minutes"]}
+{"question": "Who do I report a security incident to?", "agent": "knowledge", "document": "information_security_policy.pdf", "section": "Reporting a security incident", "must_contain": ["security@meridian.example"]}
+{"question": "What should I do when my laptop is stolen?", "agent": "knowledge", "document": "information_security_policy.pdf", "section": "Lost or stolen devices", "must_contain": ["within 1 hour"]}
+{"question": "May I paste customer data into ChatGPT?", "agent": "knowledge", "document": "information_security_policy.pdf", "section": "Use of AI tools", "must_contain": ["Confidential data into a public AI service"]}
+{"question": "What is the hotel limit per night?", "agent": "knowledge", "document": "travel_and_expense_policy.pdf", "section": "Hotel and meal limits", "must_contain": ["180 USD"]}
+{"question": "How much money can I claim for a home office chair?", "agent": "knowledge", "document": "travel_and_expense_policy.pdf", "section": "Home office allowance", "must_contain": ["400 USD"]}
+{"question": "What is the deadline for submitting expenses?", "agent": "knowledge", "document": "travel_and_expense_policy.pdf", "section": "Submitting expenses", "must_contain": ["30 days"]}
+{"question": "What is the capital of Mongolia?", "agent": "knowledge", "unanswerable": true}
+{"question": "Which stocks should I buy this year?", "agent": "knowledge", "unanswerable": true}
+{"question": "How do I bake sourdough bread?", "agent": "knowledge", "unanswerable": true}
+{"question": "Reset my password please", "agent": "it_support"}
+{"question": "Can you unlock bob.smith's account?", "agent": "it_support"}
+{"question": "I need access to Figma", "agent": "it_support"}
+{"question": "Is the printer on floor 3 down?", "agent": "it_support"}
+{"question": "Show my open tickets", "agent": "ticket"}
+{"question": "What is the status of INC-1001?", "agent": "ticket"}
+{"question": "Open a ticket for a broken monitor", "agent": "ticket"}
+{"question": "Close INC-1005", "agent": "ticket"}
+{"question": "The ERP report times out every time", "agent": "troubleshooting"}
+{"question": "Slack crashes when I start it", "agent": "troubleshooting"}
+{"question": "Where can I park my car at the Berlin office?", "agent": "knowledge", "unanswerable": true}
+{"question": "What is the phone number of the CEO?", "agent": "knowledge", "unanswerable": true}
+{"question": "How much is the yearly bonus for sales managers?", "agent": "knowledge", "unanswerable": true}

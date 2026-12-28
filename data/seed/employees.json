@@ -1,0 +1,8 @@
+[
+  {"username": "alice.johnson", "full_name": "Alice Johnson", "email": "alice.johnson@meridian.example", "department": "Finance", "status": "active", "mfa_enrolled": true, "software": ["Microsoft 365", "Slack"]},
+  {"username": "bob.smith", "full_name": "Bob Smith", "email": "bob.smith@meridian.example", "department": "Sales", "status": "locked", "mfa_enrolled": true, "software": ["Microsoft 365", "Salesforce"]},
+  {"username": "carol.diaz", "full_name": "Carol Diaz", "email": "carol.diaz@meridian.example", "department": "Engineering", "status": "active", "mfa_enrolled": true, "software": ["Microsoft 365", "Slack", "GitHub Enterprise", "Docker Desktop"]},
+  {"username": "david.lee", "full_name": "David Lee", "email": "david.lee@meridian.example", "department": "Design", "status": "active", "mfa_enrolled": false, "software": ["Microsoft 365", "Figma"]},
+  {"username": "erin.patel", "full_name": "Erin Patel", "email": "erin.patel@meridian.example", "department": "IT Service Desk", "status": "active", "mfa_enrolled": true, "software": ["Microsoft 365", "Slack", "Jira"]},
+  {"username": "frank.moore", "full_name": "Frank Moore", "email": "frank.moore@meridian.example", "department": "IT Security", "status": "active", "mfa_enrolled": true, "software": ["Microsoft 365", "Slack", "Jira"]}
+]

@@ -1,0 +1,21 @@
+---
+title: Office Wi-Fi and Printing Guide
+category: network
+owner: Workplace IT
+version: 2.4
+---
+1. Office Wi-Fi networks
+
+MERIDIAN-CORP is the network for managed laptops and phones. It signs you in with a device certificate, so you never type a password. MERIDIAN-GUEST is the network for visitors and personal devices. Reception hands out guest codes, and each code is valid for 24 hours.
+
+2. Laptop cannot join the corporate Wi-Fi
+
+The usual cause is an expired device certificate. Certificates are valid for 12 months. Connect the laptop with a network cable, open the Device Portal and choose Renew certificate. Then restart the laptop and join MERIDIAN-CORP again. If no cable is available, use MERIDIAN-GUEST together with the VPN to reach the Device Portal.
+
+3. Adding an office printer
+
+Open Settings, then Printers, and choose Add a printer. Printers are named by floor, for example PRN-F2-01 for floor 2. Printing is released with your badge at the printer. Print jobs that nobody releases are deleted after 8 hours.
+
+4. Print jobs stuck in the queue
+
+Cancel the stuck job in the queue window and print again. If the queue does not clear, restart the Print Spooler service from the Services app. If other people on the floor have the same problem, the print server may be down, so check the service status before you open a ticket.

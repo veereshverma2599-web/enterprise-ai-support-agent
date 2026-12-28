@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_DB: support
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U support -d support"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://support:${POSTGRES_PASSWORD}@db:5432/support
+      STORAGE_DIR: /app/storage
+      LOG_FORMAT: json
+    ports:
+      # Only reachable from this machine. Put a TLS proxy in front before you expose it.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - app-storage:/app/storage
+
+volumes:
+  db-data:
+  app-storage:

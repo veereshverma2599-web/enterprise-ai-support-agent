@@ -1,0 +1,11 @@
+[
+  {"name": "Adobe Creative Cloud", "description": "Design suite for image, video and print work"},
+  {"name": "Docker Desktop", "description": "Local container runtime for engineering"},
+  {"name": "Figma", "description": "Collaborative interface design"},
+  {"name": "GitHub Enterprise", "description": "Source control and CI"},
+  {"name": "Jira", "description": "Work and issue tracking"},
+  {"name": "Microsoft 365", "description": "Email, documents and calendar"},
+  {"name": "Salesforce", "description": "Customer relationship management"},
+  {"name": "Slack", "description": "Team messaging"},
+  {"name": "Tableau", "description": "Business intelligence dashboards"}
+]
